@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ restaurant.name }} | FoodDash Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --orange:#e86a33;
+    --paper:#fffefb;
+    --border:rgba(31,41,55,0.09);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:"Manrope",sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg, #fff8ef 0%, #fffdfa 42%, #ffffff 100%);
+}
+.shell{
+    width:min(1100px, calc(100% - 32px));
+    margin:0 auto;
+    padding:24px 0 120px;
+}
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:18px;
+    margin-bottom:22px;
+}
+.topbar a{text-decoration:none;color:inherit}
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.brand-mark{
+    width:44px;
+    height:44px;
+    border-radius:14px;
+    background:linear-gradient(135deg, #1f2937, #e86a33);
+    color:#fff;
+    display:grid;
+    place-items:center;
+    font-weight:800;
+}
+.brand small{
+    display:block;
+    color:var(--muted);
+    font-weight:700;
+}
+.menu-area{
+    position:relative;
+}
+.menu-trigger{
+    width:44px;
+    height:44px;
+    border:none;
+    border-radius:14px;
+    background:#fff;
+    box-shadow:0 16px 36px rgba(31,41,55,0.08);
+    cursor:pointer;
+    font-size:24px;
+}
+.dropdown-menu{
+    display:none;
+    position:absolute;
+    top:54px;
+    right:0;
+    width:190px;
+    padding:8px;
+    border-radius:18px;
+    background:#fff;
+    border:1px solid var(--border);
+    box-shadow:0 24px 50px rgba(31,41,55,0.12);
+    z-index:10;
+}
+.dropdown-menu a{
+    display:block;
+    padding:11px 12px;
+    border-radius:12px;
+    font-weight:700;
+}
+.dropdown-menu a:hover{
+    background:#f8f2ea;
+}
+.hero{
+    padding:30px;
+    border-radius:30px;
+    color:#fff;
+    margin-bottom:22px;
+    box-shadow:0 24px 50px rgba(31,41,55,0.12);
+}
+.confirmation{
+    margin:0 0 22px;
+    padding:18px 20px;
+    border-radius:22px;
+    background:#ebf8ef;
+    color:#21583d;
+    border:1px solid #cce8d6;
+    box-shadow:0 16px 36px rgba(33,88,61,0.08);
+}
+.confirmation strong{
+    display:block;
+    margin-bottom:6px;
+    font-size:1.05rem;
+}
+.sunset{background:linear-gradient(135deg, #111827, #e86a33 70%, #f6b05b)}
+.leaf{background:linear-gradient(135deg, #134e4a, #2f7a5f 72%, #b6d797)}
+.ember{background:linear-gradient(135deg, #3f1d0e, #d8572a 70%, #f2a65a)}
+.hero h1{
+    font-family:"DM Serif Display",serif;
+    font-size:3rem;
+    margin:0 0 10px;
+}
+.hero p{
+    max-width:650px;
+    margin:0 0 18px;
+    line-height:1.8;
+    color:rgba(255,255,255,0.86);
+}
+.meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+.meta span{
+    display:inline-flex;
+    padding:9px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.18);
+    font-weight:800;
+}
+.layout{
+    display:grid;
+    grid-template-columns:1fr 320px;
+    gap:22px;
+    align-items:start;
+}
+.menu-list{
+    display:grid;
+    gap:16px;
+}
+.menu-item{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:18px;
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:20px;
+    box-shadow:0 16px 36px rgba(31,41,55,0.05);
+}
+.menu-item strong{
+    display:block;
+    font-size:1.2rem;
+    margin-bottom:8px;
+}
+.menu-item p{
+    margin:0 0 12px;
+    color:var(--muted);
+    line-height:1.7;
+}
+.tag{
+    display:inline-flex;
+    padding:7px 10px;
+    border-radius:999px;
+    background:#f7efe6;
+    color:#7d5e43;
+    font-weight:700;
+    font-size:0.82rem;
+}
+.price-box{
+    display:flex;
+    flex-direction:column;
+    align-items:end;
+    justify-content:space-between;
+    gap:14px;
+}
+.price{
+    font-size:1.3rem;
+    font-weight:800;
+}
+.add-btn{
+    border:none;
+    border-radius:14px;
+    background:var(--orange);
+    color:#fff;
+    padding:12px 18px;
+    font-weight:800;
+    cursor:pointer;
+}
+.cart{
+    position:sticky;
+    top:22px;
+    background:#1f2937;
+    color:#fff;
+    border-radius:26px;
+    padding:22px;
+    box-shadow:0 24px 50px rgba(31,41,55,0.18);
+}
+.cart h2{
+    margin-top:0;
+    font-family:"DM Serif Display",serif;
+}
+.cart-line{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.cart-line:last-of-type{
+    border-bottom:none;
+}
+.cart small{
+    color:rgba(255,255,255,0.7);
+}
+.cart-total{
+    display:flex;
+    justify-content:space-between;
+    margin-top:16px;
+    font-size:1.05rem;
+    font-weight:800;
+}
+.checkout{
+    width:100%;
+    margin-top:18px;
+    border:none;
+    border-radius:14px;
+    background:#f4b350;
+    color:#1f2937;
+    padding:13px;
+    font-weight:900;
+}
+.checkout:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+}
+@media (max-width: 860px){
+    .layout{grid-template-columns:1fr}
+    .cart{position:static}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+    <div class="topbar">
+        <a class="brand" href="{% url 'home' %}">
+            <div class="brand-mark">FD</div>
+            <div>
+                <strong>FoodDash</strong>
+                <small>Clear menus, simple ordering</small>
+            </div>
+        </a>
+
+        <div class="menu-area">
+            <button class="menu-trigger" onclick="toggleMenu(event)" aria-label="Open menu">&#8942;</button>
+            <div class="dropdown-menu" id="dropdownMenu">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}">Dashboard</a>
+                    <a href="{% url 'logout' %}">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'login' %}?tab=signup">Sign Up</a>
+                    <a href="{% url 'register_restaurant' %}">Partner with us</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% if order_confirmation %}
+        <section class="confirmation">
+            <strong>Order placed successfully.</strong>
+            <span>Order #{{ order_confirmation.id }} for {{ order_confirmation.item_count }} item{{ order_confirmation.item_count|pluralize }} from {{ order_confirmation.restaurant_name }} has been placed. Total: Rs. {{ order_confirmation.total }}.</span>
+        </section>
+    {% endif %}
+
+    <section class="hero {{ restaurant.accent }}">
+        <h1>{{ restaurant.name }}</h1>
+        <p>{{ restaurant.description }}</p>
+        <div class="meta">
+            <span>{{ restaurant.rating }} rating</span>
+            <span>{{ restaurant.delivery_time }}</span>
+            <span>Freshly prepared on order</span>
+        </div>
+    </section>
+
+    <div class="layout">
+        <section class="menu-list">
+            {% for item in restaurant.menu_items %}
+                <article class="menu-item">
+                    <div>
+                        <span class="tag">{{ item.category }}</span>
+                        <strong>{{ item.name }}</strong>
+                        <p>{{ item.description }}</p>
+                    </div>
+                    <div class="price-box">
+                        <div class="price">Rs. {{ item.price }}</div>
+                        <button class="add-btn" onclick="addItem('{{ item.id }}', '{{ item.name|escapejs }}', '{{ item.price }}')">Add</button>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+
+        <aside class="cart">
+            <h2>Your cart</h2>
+            <small>Build a quick order while you browse the menu.</small>
+            <form method="post" action="{% url 'checkout_order' restaurant.slug %}" onsubmit="return prepareCheckout()">
+                {% csrf_token %}
+                <input type="hidden" name="cart_payload" id="cartPayload">
+                <div id="cartItems">
+                    <div class="cart-line">
+                        <span>No items yet</span>
+                        <span>Rs. 0</span>
+                    </div>
+                </div>
+                <div class="cart-total">
+                    <span id="items">0 items</span>
+                    <span>Rs. <span id="total">0</span></span>
+                </div>
+                <button class="checkout" id="checkoutButton" type="submit" disabled>Checkout</button>
+            </form>
+        </aside>
+    </div>
+</div>
+
+<script>
+const cart = {};
+
+function addItem(id, name, price) {
+    if (!cart[id]) {
+        cart[id] = { name, qty: 0, price: parseInt(price, 10) };
+    }
+    cart[id].qty += 1;
+    updateCart();
+}
+
+function updateCart() {
+    let itemCount = 0;
+    let total = 0;
+    const cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
+
+    Object.keys(cart).forEach((id) => {
+        const item = cart[id];
+        itemCount += item.qty;
+        total += item.qty * item.price;
+
+        const line = document.createElement("div");
+        line.className = "cart-line";
+        line.innerHTML = `<span>${item.name} x${item.qty}</span><span>Rs. ${item.qty * item.price}</span>`;
+        cartItems.appendChild(line);
+    });
+
+    if (!itemCount) {
+        cartItems.innerHTML = '<div class="cart-line"><span>No items yet</span><span>Rs. 0</span></div>';
+    }
+
+    document.getElementById("items").innerText = `${itemCount} item${itemCount === 1 ? "" : "s"}`;
+    document.getElementById("total").innerText = total;
+    document.getElementById("checkoutButton").disabled = itemCount === 0;
+}
+
+function prepareCheckout() {
+    const payload = Object.keys(cart).map((id) => ({ id, qty: cart[id].qty }));
+    if (!payload.length) {
+        return false;
+    }
+    document.getElementById("cartPayload").value = JSON.stringify(payload);
+    return true;
+}
+
+function toggleMenu(event) {
+    event.stopPropagation();
+    const menu = document.getElementById("dropdownMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("click", (event) => {
+    const menu = document.getElementById("dropdownMenu");
+    if (!event.target.closest(".menu-area")) {
+        menu.style.display = "none";
+    }
+});
+</script>
+</body>
+</html>

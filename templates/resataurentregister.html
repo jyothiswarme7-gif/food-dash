@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodDash | Partner With Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --orange:#e86a33;
+    --green:#2f7a5f;
+    --paper:#fffdfa;
+    --border:rgba(31,41,55,0.1);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:"Manrope",sans-serif;
+    color:var(--ink);
+    background:
+        radial-gradient(circle at top right, rgba(232,106,51,0.15), transparent 32%),
+        radial-gradient(circle at bottom left, rgba(47,122,95,0.16), transparent 28%),
+        linear-gradient(180deg, #fff8ee, #fffdfa);
+}
+.shell{
+    width:min(1120px, calc(100% - 32px));
+    margin:0 auto;
+    padding:28px 0 40px;
+}
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:22px;
+}
+.topbar a{
+    color:inherit;
+    text-decoration:none;
+    font-weight:800;
+}
+.layout{
+    display:grid;
+    grid-template-columns:360px 1fr;
+    gap:22px;
+}
+.info,.form-card{
+    background:rgba(255,255,255,0.8);
+    border:1px solid rgba(255,255,255,0.85);
+    border-radius:30px;
+    padding:30px;
+    box-shadow:0 24px 50px rgba(31,41,55,0.08);
+}
+.info{
+    background:linear-gradient(160deg, #203040, #2f7a5f 120%);
+    color:#fff;
+}
+.info h1,.form-card h2{
+    font-family:"DM Serif Display",serif;
+    margin-top:0;
+}
+.info p{
+    color:rgba(255,255,255,0.82);
+    line-height:1.8;
+}
+.info-list{
+    display:grid;
+    gap:12px;
+    margin-top:24px;
+}
+.info-list div{
+    padding:14px 16px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.12);
+    font-weight:700;
+}
+.messages{
+    display:grid;
+    gap:10px;
+    margin:0 0 18px;
+}
+.message{
+    padding:12px 14px;
+    border-radius:14px;
+    background:#fff1e8;
+    color:#8f3d14;
+    font-weight:700;
+}
+.progress{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:12px;
+    margin:22px 0 26px;
+}
+.progress div{
+    padding:12px 14px;
+    border-radius:16px;
+    text-align:center;
+    background:#f4efe8;
+    color:var(--muted);
+    font-weight:800;
+}
+.progress .active{
+    background:var(--orange);
+    color:#fff;
+}
+.form-step{display:none}
+.form-step.active{display:block}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:14px;
+}
+.field{
+    margin-bottom:14px;
+}
+.field.full{
+    grid-column:1 / -1;
+}
+.field label{
+    display:block;
+    margin-bottom:7px;
+    font-size:0.92rem;
+    font-weight:700;
+}
+.field input,.field select{
+    width:100%;
+    padding:13px 14px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    font:inherit;
+    background:#fff;
+}
+.cuisines{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+.cuisine{
+    padding:10px 14px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:#fff;
+    cursor:pointer;
+    font-weight:700;
+}
+.cuisine.active{
+    background:#fff1e8;
+    border-color:#f3b18e;
+    color:#8f3d14;
+}
+.actions{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:20px;
+}
+.actions button{
+    border:none;
+    border-radius:14px;
+    padding:14px 18px;
+    font:inherit;
+    font-weight:800;
+    cursor:pointer;
+}
+.secondary{
+    background:#eef2f7;
+    color:var(--ink);
+}
+.primary{
+    background:var(--orange);
+    color:#fff;
+}
+@media (max-width: 900px){
+    .layout{grid-template-columns:1fr}
+}
+@media (max-width: 640px){
+    .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+    <div class="topbar">
+        <a href="{% url 'home' %}">FoodDash</a>
+        <a href="{% url 'dashboard' %}">Partner dashboard</a>
+    </div>
+
+    <div class="layout">
+        <section class="info">
+            <h1>Grow your restaurant with FoodDash.</h1>
+            <p>Submit your restaurant details once, keep them visible in the dashboard, and use the same account to manage updates later.</p>
+            <div class="info-list">
+                <div>Clear 3-step onboarding flow</div>
+                <div>Saved registration details per logged-in partner</div>
+                <div>Dashboard support for review status and operations</div>
+            </div>
+        </section>
+
+        <section class="form-card">
+            <h2>Partner registration</h2>
+            <p>Fill out the form below to submit or update your restaurant details.</p>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'register_restaurant' %}">
+                {% csrf_token %}
+
+                <div class="progress">
+                    <div id="p1" class="active">Basics</div>
+                    <div id="p2">Location</div>
+                    <div id="p3">Operations</div>
+                </div>
+
+                <div id="step1" class="form-step active">
+                    <div class="grid">
+                        <div class="field full">
+                            <label for="restaurant_name">Restaurant Name</label>
+                            <input id="restaurant_name" name="restaurant_name" type="text" value="{{ partner_profile.restaurant_name|default:'' }}" required>
+                        </div>
+                        <div class="field">
+                            <label for="owner_name">Owner Name</label>
+                            <input id="owner_name" name="owner_name" type="text" value="{{ partner_profile.owner_name|default:user.get_full_name|default:'' }}" required>
+                        </div>
+                        <div class="field">
+                            <label for="email">Business Email</label>
+                            <input id="email" name="email" type="email" value="{{ partner_profile.email|default:user.email|default:'' }}" required>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <span></span>
+                        <button class="primary" type="button" onclick="nextStep(2)">Next</button>
+                    </div>
+                </div>
+
+                <div id="step2" class="form-step">
+                    <div class="grid">
+                        <div class="field full">
+                            <label for="address">Address</label>
+                            <input id="address" name="address" type="text" value="{{ partner_profile.address|default:'' }}" required>
+                        </div>
+                        <div class="field">
+                            <label for="city">City</label>
+                            <select id="city" name="city" required>
+                                <option value="">Select city</option>
+                                {% for city in city_options %}
+                                    <option value="{{ city }}" {% if partner_profile.city == city %}selected{% endif %}>{{ city }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="fssai">FSSAI License Number</label>
+                            <input id="fssai" name="fssai" type="text" value="{{ partner_profile.fssai|default:'' }}" required>
+                        </div>
+                        <div class="field full">
+                            <label for="gstin">GSTIN</label>
+                            <input id="gstin" name="gstin" type="text" value="{{ partner_profile.gstin|default:'' }}">
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="secondary" type="button" onclick="nextStep(1)">Back</button>
+                        <button class="primary" type="button" onclick="nextStep(3)">Next</button>
+                    </div>
+                </div>
+
+                <div id="step3" class="form-step">
+                    <div class="field">
+                        <label>Select cuisines</label>
+                        <div class="cuisines">
+                            {% for cuisine in cuisine_options %}
+                                <label class="cuisine {% if partner_profile and cuisine in partner_profile.cuisines %}active{% endif %}">
+                                    <input type="checkbox" name="cuisines" value="{{ cuisine }}" hidden {% if partner_profile and cuisine in partner_profile.cuisines %}checked{% endif %}>
+                                    {{ cuisine }}
+                                </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="grid">
+                        <div class="field">
+                            <label for="open_time">Opening Time</label>
+                            <input id="open_time" name="open_time" type="time" value="{% if partner_profile.open_time %}{{ partner_profile.open_time|time:'H:i' }}{% endif %}">
+                        </div>
+                        <div class="field">
+                            <label for="close_time">Closing Time</label>
+                            <input id="close_time" name="close_time" type="time" value="{% if partner_profile.close_time %}{{ partner_profile.close_time|time:'H:i' }}{% endif %}">
+                        </div>
+                        <div class="field full">
+                            <label for="radius">Delivery Radius (km)</label>
+                            <input id="radius" name="radius" type="number" min="1" max="30" value="{{ partner_profile.delivery_radius|default:5 }}">
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="secondary" type="button" onclick="nextStep(2)">Back</button>
+                        <button class="primary" type="submit">Submit restaurant</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+<script>
+function nextStep(step) {
+    document.querySelectorAll(".form-step").forEach((section) => section.classList.remove("active"));
+    document.querySelectorAll(".progress div").forEach((item) => item.classList.remove("active"));
+    document.getElementById(`step${step}`).classList.add("active");
+    for (let index = 1; index <= step; index += 1) {
+        document.getElementById(`p${index}`).classList.add("active");
+    }
+}
+
+document.querySelectorAll(".cuisine").forEach((chip) => {
+    chip.addEventListener("click", () => {
+        chip.classList.toggle("active");
+        const checkbox = chip.querySelector("input");
+        checkbox.checked = !checkbox.checked;
+    });
+});
+</script>
+</body>
+</html>

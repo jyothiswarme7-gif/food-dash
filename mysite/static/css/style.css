@@ -1,0 +1,4 @@
+/* Minimal placeholder styles for app */
+body { margin: 0; font-family: Poppins, Arial, sans-serif; }
+.header { padding: 12px; background: #fff; }
+.btn { padding: 8px 12px; border-radius: 6px; }
