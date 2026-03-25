@@ -323,7 +323,9 @@ a{text-decoration:none;color:inherit}
         <nav class="nav">
             {% if user.is_authenticated %}
                 <span class="link-soft">Hello, {{ user.first_name|default:user.username }}</span>
-                <a class="link-soft" href="{% url 'dashboard' %}">Partner dashboard</a>
+                <a class="link-soft" href="{% url 'dashboard' %}">
+                    {% if user_profile and user_profile.role == 'owner' %}Owner dashboard{% else %}My dashboard{% endif %}
+                </a>
                 <a class="btn btn-primary" href="{% url 'logout' %}">Logout</a>
             {% else %}
                 <a class="link-soft" href="{% url 'login' %}">Login</a>
@@ -335,10 +337,12 @@ a{text-decoration:none;color:inherit}
 
     <section class="hero">
         <div class="hero-copy">
-            <h1>Food delivery with a cleaner feel and faster choices.</h1>
-            <p>Browse top restaurants, jump straight into the menu you want, and handle customer and partner journeys from one smooth Django app.</p>
+            <h1>Food delivery built for both hungry customers and active restaurant owners.</h1>
+            <p>Customers can browse restaurants and place orders, while owners can sign up, register their restaurant, add food items, and start showing up on the home page.</p>
             <div class="hero-actions">
-                <a class="btn btn-accent" href="{% url 'restaurant_menu' 'spice-route-kitchen' %}">Start ordering</a>
+                {% if featured_restaurants %}
+                    <a class="btn btn-accent" href="{% url 'restaurant_menu' featured_restaurants.0.slug %}">Start ordering</a>
+                {% endif %}
                 <a class="btn btn-primary" href="{% url 'register_restaurant' %}">List your restaurant</a>
             </div>
             <div class="hero-stats">
@@ -365,8 +369,8 @@ a{text-decoration:none;color:inherit}
             </div>
             <div class="mini-card">
                 <span class="mini-label">Partner flow</span>
-                <h3>Restaurant onboarding is now connected to a real dashboard.</h3>
-                <p>Partners can sign up, submit their details, and review saved registration information from the dashboard instead of placeholder content.</p>
+                <h3>Restaurant owners can create a profile and add live menu items.</h3>
+                <p>Owner-created restaurants now appear on the home page and open into real menu pages that customers can order from.</p>
             </div>
         </div>
     </section>

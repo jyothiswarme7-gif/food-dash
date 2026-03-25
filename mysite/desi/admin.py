@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import FoodItem, Order, OrderItem, RestaurantPartner
+from .models import FoodItem, Order, OrderItem, RestaurantPartner, UserProfile
 
 
 @admin.register(RestaurantPartner)
@@ -13,3 +13,4 @@ class RestaurantPartnerAdmin(admin.ModelAdmin):
 admin.site.register(FoodItem)
 admin.site.register(Order)
 admin.site.register(OrderItem)
+admin.site.register(UserProfile)

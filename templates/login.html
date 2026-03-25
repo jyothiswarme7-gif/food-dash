@@ -149,6 +149,35 @@ form.active{display:block}
     font:inherit;
     background:#fff;
 }
+.role-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:14px;
+}
+.role-card{
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:14px;
+    cursor:pointer;
+    background:#fff;
+}
+.role-card.active{
+    border-color:#f0a07b;
+    background:#fff2eb;
+}
+.role-card input{
+    display:none;
+}
+.role-card strong{
+    display:block;
+    margin-bottom:6px;
+}
+.role-card span{
+    color:var(--muted);
+    font-size:0.88rem;
+    line-height:1.5;
+}
 .submit{
     width:100%;
     border:none;
@@ -232,6 +261,21 @@ form.active{display:block}
                 <input id="signup-name" name="name" type="text" required>
             </div>
             <div class="field">
+                <label>Choose account type</label>
+                <div class="role-grid">
+                    <label class="role-card active">
+                        <input type="radio" name="role" value="customer" checked>
+                        <strong>Customer</strong>
+                        <span>Browse restaurants, add to cart, and place orders.</span>
+                    </label>
+                    <label class="role-card">
+                        <input type="radio" name="role" value="owner">
+                        <strong>Restaurant Owner</strong>
+                        <span>Create your restaurant, add food items, and manage orders.</span>
+                    </label>
+                </div>
+            </div>
+            <div class="field">
                 <label for="signup-email">Email</label>
                 <input id="signup-email" name="email" type="email" required>
             </div>
@@ -264,6 +308,14 @@ function showTab(tabName) {
 
 loginTab.addEventListener("click", () => showTab("login"));
 signupTab.addEventListener("click", () => showTab("signup"));
+
+document.querySelectorAll(".role-card").forEach((card) => {
+    card.addEventListener("click", () => {
+        document.querySelectorAll(".role-card").forEach((item) => item.classList.remove("active"));
+        card.classList.add("active");
+        card.querySelector("input").checked = true;
+    });
+});
 
 window.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(window.location.search);

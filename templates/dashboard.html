@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FoodDash | Partner Dashboard</title>
+<title>FoodDash | Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ body{
     background:linear-gradient(180deg, #fff8ee, #ffffff);
 }
 .shell{
-    width:min(1100px, calc(100% - 32px));
+    width:min(1120px, calc(100% - 32px));
     margin:0 auto;
     padding:26px 0 42px;
 }
@@ -54,9 +54,21 @@ body{
 }
 .hero p{
     margin:0;
-    max-width:620px;
+    max-width:680px;
     color:rgba(255,255,255,0.84);
     line-height:1.8;
+}
+.messages{
+    display:grid;
+    gap:10px;
+    margin:0 0 20px;
+}
+.message{
+    padding:12px 14px;
+    border-radius:14px;
+    background:#fff1e8;
+    color:#8f3d14;
+    font-weight:700;
 }
 .grid{
     display:grid;
@@ -116,13 +128,55 @@ body{
     background:var(--orange);
     color:#fff;
     font-weight:800;
+    text-decoration:none;
 }
-.empty{
-    text-align:left;
-}
-.empty p{
+.empty p,.subtext{
     color:var(--muted);
     line-height:1.8;
+}
+.menu-form{
+    display:grid;
+    gap:12px;
+}
+.menu-form input,.menu-form textarea{
+    width:100%;
+    padding:13px 14px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    font:inherit;
+    background:#fff;
+}
+.menu-form textarea{
+    min-height:110px;
+    resize:vertical;
+}
+.menu-form button{
+    border:none;
+    border-radius:14px;
+    padding:14px 18px;
+    font:inherit;
+    font-weight:800;
+    background:var(--orange);
+    color:#fff;
+    cursor:pointer;
+}
+.list{
+    display:grid;
+    gap:12px;
+}
+.list-item{
+    padding:16px;
+    border-radius:18px;
+    background:#fff;
+    border:1px solid #f0ebe3;
+}
+.list-item strong{
+    display:block;
+    margin-bottom:6px;
+}
+.list-item span{
+    color:var(--muted);
+    font-size:0.92rem;
 }
 @media (max-width: 760px){
     .grid{grid-template-columns:1fr}
@@ -134,96 +188,144 @@ body{
     <div class="topbar">
         <a href="{% url 'home' %}">FoodDash</a>
         <div>
-            <a href="{% url 'register_restaurant' %}">Edit registration</a>
+            {% if account_role == 'owner' %}
+                <a href="{% url 'register_restaurant' %}">Edit restaurant</a>
+            {% endif %}
             <a href="{% url 'logout' %}" style="margin-left:16px;">Logout</a>
         </div>
     </div>
 
-    <section class="hero">
-        <h1>Partner dashboard</h1>
-        <p>Track your restaurant onboarding details, review business information, and keep your FoodDash profile up to date from one place.</p>
-    </section>
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
 
-    {% if partner_profile %}
-        <div class="grid">
-            <section class="card">
-                <h2>{{ partner_profile.restaurant_name }}</h2>
-                <p>Status</p>
-                <div class="status {{ partner_profile.status }}">{{ partner_profile.get_status_display }}</div>
-                <div class="detail">
-                    <span>Owner</span>
-                    <span>{{ partner_profile.owner_name }}</span>
-                </div>
-                <div class="detail">
-                    <span>Business email</span>
-                    <span>{{ partner_profile.email }}</span>
-                </div>
-                <div class="detail">
-                    <span>Submitted</span>
-                    <span>{{ partner_profile.created_at|date:"M d, Y" }}</span>
-                </div>
-                <a class="cta" href="{% url 'register_restaurant' %}">Update restaurant details</a>
-            </section>
+    {% if account_role == 'owner' %}
+        <section class="hero">
+            <h1>Owner dashboard</h1>
+            <p>Create your restaurant, add menu items, and manage incoming customer orders from one place. This flow is now separated from the customer experience.</p>
+        </section>
 
-            <section class="card">
-                <h3>Business details</h3>
-                <div class="detail">
-                    <span>Address</span>
-                    <span>{{ partner_profile.address }}</span>
-                </div>
-                <div class="detail">
-                    <span>City</span>
-                    <span>{{ partner_profile.city }}</span>
-                </div>
-                <div class="detail">
-                    <span>FSSAI</span>
-                    <span>{{ partner_profile.fssai }}</span>
-                </div>
-                <div class="detail">
-                    <span>GSTIN</span>
-                    <span>{{ partner_profile.gstin|default:"Not provided" }}</span>
-                </div>
-            </section>
+        {% if partner_profile %}
+            <div class="grid">
+                <section class="card">
+                    <h2>{{ partner_profile.restaurant_name }}</h2>
+                    <div class="status {{ partner_profile.status }}">{{ partner_profile.get_status_display }}</div>
+                    <div class="detail">
+                        <span>Owner</span>
+                        <span>{{ partner_profile.owner_name }}</span>
+                    </div>
+                    <div class="detail">
+                        <span>City</span>
+                        <span>{{ partner_profile.city }}</span>
+                    </div>
+                    <div class="detail">
+                        <span>Delivery radius</span>
+                        <span>{{ partner_profile.delivery_radius }} km</span>
+                    </div>
+                    <div class="detail" style="display:block;">
+                        <span style="display:block; margin-bottom:10px;">Cuisines</span>
+                        <div class="chips">
+                            {% for cuisine in partner_profile.cuisines %}
+                                <span>{{ cuisine }}</span>
+                            {% empty %}
+                                <span>No cuisines selected</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <a class="cta" href="{% url 'restaurant_menu' partner_profile.slug %}">Open customer view</a>
+                </section>
 
-            <section class="card">
-                <h3>Operations</h3>
-                <div class="detail">
-                    <span>Hours</span>
-                    <span>
-                        {% if partner_profile.open_time and partner_profile.close_time %}
-                            {{ partner_profile.open_time|time:"H:i" }} to {{ partner_profile.close_time|time:"H:i" }}
-                        {% else %}
-                            Not set
-                        {% endif %}
-                    </span>
-                </div>
-                <div class="detail">
-                    <span>Delivery radius</span>
-                    <span>{{ partner_profile.delivery_radius }} km</span>
-                </div>
-                <div class="detail" style="display:block;">
-                    <span style="display:block; margin-bottom:10px;">Cuisines</span>
-                    <div class="chips">
-                        {% for cuisine in partner_profile.cuisines %}
-                            <span>{{ cuisine }}</span>
+                <section class="card">
+                    <h3>Add food item</h3>
+                    <p class="subtext">Restaurant owners can add the dishes they serve here. Customers will see these items on the restaurant menu page.</p>
+                    <form class="menu-form" method="post" action="{% url 'dashboard' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="form_type" value="menu_item">
+                        <input name="food_name" type="text" placeholder="Dish name" required>
+                        <input name="category" type="text" placeholder="Category like Biryani, Pizza, Dessert" required>
+                        <input name="price" type="number" min="1" step="0.01" placeholder="Price" required>
+                        <input name="image_url" type="url" placeholder="Optional image URL">
+                        <textarea name="description" placeholder="Short dish description" required></textarea>
+                        <button type="submit">Add to menu</button>
+                    </form>
+                </section>
+
+                <section class="card">
+                    <h3>Menu items</h3>
+                    <div class="list">
+                        {% for item in menu_items %}
+                            <div class="list-item">
+                                <strong>{{ item.food_name }} - Rs. {{ item.price }}</strong>
+                                <span>{{ item.category }} | {{ item.description }}</span>
+                            </div>
                         {% empty %}
-                            <span>No cuisines selected</span>
+                            <div class="list-item">
+                                <strong>No menu items yet</strong>
+                                <span>Add your first dish to start accepting customer orders.</span>
+                            </div>
                         {% endfor %}
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section class="card">
-                <h3>What happens next</h3>
-                <p>Your application is stored and visible here. You can update details any time while the listing is being reviewed.</p>
-                <p>When you are ready to expand this further, this dashboard is now a clean place to add menu management, payouts, and live order tracking.</p>
+                <section class="card">
+                    <h3>Recent customer orders</h3>
+                    <div class="list">
+                        {% for order in recent_orders %}
+                            <div class="list-item">
+                                <strong>Order #{{ order.id }} - Rs. {{ order.total_price }}</strong>
+                                <span>{{ order.user.email }} | {{ order.order_date|date:"M d, Y H:i" }} | {{ order.order_status|title }}</span>
+                            </div>
+                        {% empty %}
+                            <div class="list-item">
+                                <strong>No orders yet</strong>
+                                <span>Once customers order from your restaurant, they will appear here.</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+        {% else %}
+            <section class="card empty">
+                <h2>Create your restaurant profile first</h2>
+                <p>Owner accounts can only add menu items after creating a restaurant. Start by submitting your restaurant details.</p>
+                <a class="cta" href="{% url 'register_restaurant' %}">Create restaurant</a>
             </section>
-        </div>
+        {% endif %}
     {% else %}
-        <section class="card empty">
-            <h2>No restaurant submission yet</h2>
-            <p>Your account is ready, but there is no partner registration linked to it yet. Start the onboarding form to add your restaurant details and create your dashboard profile.</p>
-            <a class="cta" href="{% url 'register_restaurant' %}">Start partner registration</a>
+        <section class="hero">
+            <h1>Customer dashboard</h1>
+            <p>Track your food orders, revisit restaurants you liked, and keep your ordering history in one place.</p>
+        </section>
+
+        <section class="card">
+            <h2>Your recent orders</h2>
+            <div class="list">
+                {% for order in customer_orders %}
+                    <div class="list-item">
+                        <strong>Order #{{ order.id }} - Rs. {{ order.total_price }}</strong>
+                        <span>
+                            {% if order.restaurant %}{{ order.restaurant.restaurant_name }}{% else %}Featured kitchen{% endif %}
+                            | {{ order.order_date|date:"M d, Y H:i" }}
+                            | {{ order.order_status|title }}
+                        </span>
+                        <div class="chips" style="margin-top:10px;">
+                            {% for item in order.items.all %}
+                                <span>{{ item.food.food_name }} x{{ item.quantity }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="list-item">
+                        <strong>No orders yet</strong>
+                        <span>Browse restaurants from the home page and place your first order.</span>
+                    </div>
+                {% endfor %}
+            </div>
+            <a class="cta" href="{% url 'home' %}">Browse restaurants</a>
         </section>
     {% endif %}
 </div>
